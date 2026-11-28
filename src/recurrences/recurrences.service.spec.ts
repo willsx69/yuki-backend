@@ -10,6 +10,8 @@ describe("RecurrencesService", () => {
     prisma = {
       recurrence: { findMany: vi.fn(), findFirst: vi.fn(), create: vi.fn(), update: vi.fn() },
       bill: { create: vi.fn() },
+      account: { findFirst: vi.fn().mockResolvedValue({ id: "a1" }) },
+      category: { findFirst: vi.fn().mockResolvedValue({ id: "housing" }) },
     };
     service = new RecurrencesService(prisma as PrismaService);
   });

@@ -6,11 +6,16 @@ import { AuthService } from "./auth.service.js";
 import { AuthController } from "./auth.controller.js";
 import { JwtStrategy } from "./jwt.strategy.js";
 import { JwtAuthGuard } from "./jwt-auth.guard.js";
+import { LoginThrottleGuard } from "./login-throttle.guard.js";
+import { LoginThrottleInterceptor } from "./login-throttle.interceptor.js";
+import { LoginThrottleService } from "./login-throttle.service.js";
 import { PrismaModule } from "../prisma/prisma.module.js";
+import { MailModule } from "../mail/mail.module.js";
 
 @Module({
   imports: [
     PrismaModule,
+    MailModule,
     PassportModule,
     JwtModule.registerAsync({
       imports: [ConfigModule],
@@ -22,7 +27,7 @@ import { PrismaModule } from "../prisma/prisma.module.js";
     }),
   ],
   controllers: [AuthController],
-  providers: [AuthService, JwtStrategy],
+  providers: [AuthService, JwtStrategy, JwtAuthGuard, LoginThrottleGuard, LoginThrottleInterceptor, LoginThrottleService],
   exports: [AuthService, JwtAuthGuard],
 })
 export class AuthModule {}

@@ -6,42 +6,42 @@ export declare class CategoriesService {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        userId: string | null;
         label: string;
         type: import("@prisma/client").$Enums.TransactionType;
         icon: string | null;
         color: string | null;
         isActive: boolean;
         isCustom: boolean;
-        userId: string | null;
     }[]>;
     get(userId: string, id: string): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        userId: string | null;
         label: string;
         type: import("@prisma/client").$Enums.TransactionType;
         icon: string | null;
         color: string | null;
         isActive: boolean;
         isCustom: boolean;
-        userId: string | null;
     }>;
     create(userId: string, dto: {
         label: string;
-        type: "income" | "expense";
+        type: string;
         icon?: string;
         color?: string;
     }): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        userId: string | null;
         label: string;
         type: import("@prisma/client").$Enums.TransactionType;
         icon: string | null;
         color: string | null;
         isActive: boolean;
         isCustom: boolean;
-        userId: string | null;
     }>;
     update(userId: string, id: string, dto: {
         label?: string;
@@ -52,24 +52,24 @@ export declare class CategoriesService {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        userId: string | null;
         label: string;
         type: import("@prisma/client").$Enums.TransactionType;
         icon: string | null;
         color: string | null;
         isActive: boolean;
         isCustom: boolean;
-        userId: string | null;
     }>;
     archive(userId: string, id: string): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        userId: string | null;
         label: string;
         type: import("@prisma/client").$Enums.TransactionType;
         icon: string | null;
         color: string | null;
         isActive: boolean;
         isCustom: boolean;
-        userId: string | null;
     }>;
 }

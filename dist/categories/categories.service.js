@@ -36,7 +36,7 @@ let CategoriesService = class CategoriesService {
         });
     }
     async update(userId, id, dto) {
-        const c = await this.prisma.category.findFirst({ where: { id } });
+        const c = await this.prisma.category.findFirst({ where: { id, OR: [{ userId: null }, { userId }] } });
         if (!c)
             throw new NotFoundException("Categoria não encontrada");
         if (c.userId === null)
@@ -46,7 +46,7 @@ let CategoriesService = class CategoriesService {
         return this.prisma.category.update({ where: { id }, data: { ...(dto.label && { label: dto.label }), ...(dto.icon !== undefined && { icon: dto.icon }), ...(dto.color !== undefined && { color: dto.color }), ...(dto.isActive !== undefined && { isActive: dto.isActive }) } });
     }
     async archive(userId, id) {
-        const c = await this.prisma.category.findFirst({ where: { id } });
+        const c = await this.prisma.category.findFirst({ where: { id, OR: [{ userId: null }, { userId }] } });
         if (!c)
             throw new NotFoundException("Categoria não encontrada");
         if (c.userId === null)

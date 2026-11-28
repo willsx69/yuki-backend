@@ -13,6 +13,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 import { Controller, Get, Query, Request, UseGuards } from "@nestjs/common";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard.js";
 import { DashboardService } from "./dashboard.service.js";
+import { DashboardQueryDto } from "./dto/dashboard-query.dto.js";
 import { Throttle } from "@nestjs/throttler";
 let DashboardController = class DashboardController {
     svc;
@@ -38,7 +39,7 @@ __decorate([
     __param(0, Request()),
     __param(1, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, DashboardQueryDto]),
     __metadata("design:returntype", void 0)
 ], DashboardController.prototype, "evolution", null);
 __decorate([
@@ -46,7 +47,7 @@ __decorate([
     __param(0, Request()),
     __param(1, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, DashboardQueryDto]),
     __metadata("design:returntype", void 0)
 ], DashboardController.prototype, "categories", null);
 __decorate([

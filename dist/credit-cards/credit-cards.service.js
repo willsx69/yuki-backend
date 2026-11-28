@@ -111,9 +111,6 @@ let CreditCardsService = class CreditCardsService {
             throw new NotFoundException("Fatura não encontrada");
         return this.prisma.transaction.findMany({ where: { invoiceId, userId }, orderBy: { date: "desc" } });
     }
-    invoiceTotal(invoiceId) {
-        return this.prisma.transaction.aggregate({ where: { invoiceId }, _sum: { amountCents: true } });
-    }
     async payInvoice(userId, invoiceId, dto) {
         const invoice = await this.prisma.creditCardInvoice.findFirst({ where: { id: invoiceId, userId } });
         if (!invoice)

@@ -89,7 +89,8 @@ model User {
   creditCardInvoices  CreditCardInvoice[]
   installments        Installment[]
   recurrences         Recurrence[]
-
+  sessions            Session[]
+  passwordResetTokens PasswordResetToken[]
   @@map("users")
 }
 
@@ -291,20 +292,25 @@ model Bill {
   @@map("bills")
 }
 
+enum InstallmentStatus {
+  pending
+  paid
+}
+
 model Installment {
-  id            String    @id @default(uuid()) @db.Uuid
-  userId        String    @map("user_id") @db.Uuid
-  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  debtId        String    @map("debt_id") @db.Uuid
-  debt          Debt      @relation(fields: [debtId], references: [id], onDelete: Cascade)
+  id            String            @id @default(uuid()) @db.Uuid
+  userId        String            @map("user_id") @db.Uuid
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  debtId        String            @map("debt_id") @db.Uuid
+  debt          Debt              @relation(fields: [debtId], references: [id], onDelete: Cascade)
   number        Int
-  amountCents   Int       @map("amount_cents")
-  dueDate       DateTime  @map("due_date") @db.Date
-  status        String    @default("pending")
-  paidAt        DateTime? @map("paid_at") @db.Date
-  transactionId String?   @map("transaction_id") @db.Uuid
-  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz
-  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz
+  amountCents   Int               @map("amount_cents")
+  dueDate       DateTime          @map("due_date") @db.Date
+  status        InstallmentStatus @default(pending)
+  paidAt        DateTime?         @map("paid_at") @db.Date
+  transactionId String?           @map("transaction_id") @db.Uuid
+  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime          @updatedAt @map("updated_at") @db.Timestamptz
 
   @@unique([debtId, number])
   @@index([userId])
@@ -338,4 +344,36 @@ model Recurrence {
   @@index([userId])
   @@index([userId, isActive])
   @@map("recurrences")
+}
+
+model Session {
+  id                 String    @id @default(uuid()) @db.Uuid
+  userId             String    @map("user_id") @db.Uuid
+  user               User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  refreshTokenHash   String    @unique @map("refresh_token_hash")
+  expiresAt          DateTime  @map("expires_at") @db.Timestamptz
+  revokedAt          DateTime? @map("revoked_at") @db.Timestamptz
+  replacedBySessionId String?  @map("replaced_by_session_id") @db.Uuid
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  lastUsedAt         DateTime  @default(now()) @map("last_used_at") @db.Timestamptz
+  userAgent          String?   @map("user_agent")
+  ipAddress          String?   @map("ip_address")
+
+  @@index([userId])
+  @@index([userId, revokedAt])
+  @@map("sessions")
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique @map("token_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz
+  usedAt    DateTime? @map("used_at") @db.Timestamptz
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([userId])
+  @@index([userId, usedAt])
+  @@map("password_reset_tokens")
 }

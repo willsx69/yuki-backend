@@ -1,4 +1,4 @@
-import { IsBoolean, IsEnum, IsInt, IsOptional, IsString, MaxLength, Min } from "class-validator";
+import { IsBoolean, IsEnum, IsOptional, IsString, MaxLength } from "class-validator";
 import { AccountType } from "@prisma/client";
 
 export class UpdateAccountDto {
@@ -10,11 +10,6 @@ export class UpdateAccountDto {
   @IsOptional()
   @IsEnum(AccountType)
   type?: AccountType;
-
-  @IsOptional()
-  @IsInt()
-  @Min(0)
-  initialBalanceCents?: number;
 
   @IsOptional()
   @IsString()

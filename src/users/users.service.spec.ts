@@ -15,7 +15,7 @@ describe("UsersService", () => {
   });
 
   it("returns user without passwordHash", async () => {
-    prisma.user.findUnique.mockResolvedValue({ id: "u1", email: "a@b.com", passwordHash: "secret", profile: {} });
+    prisma.user.findUnique.mockResolvedValue({ id: "u1", email: "a@b.com", profile: {} });
     const res: any = await service.getMe("u1");
     expect(res.passwordHash).toBeUndefined();
     expect(res.email).toBe("a@b.com");

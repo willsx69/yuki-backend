@@ -12,10 +12,10 @@ export declare class DebtsService {
         status: import("@prisma/client").$Enums.DebtStatus;
         categoryId: string;
         notes: string | null;
+        totalInstallments: number;
         creditor: string;
         totalOriginalCents: number | null;
         installmentCents: number;
-        totalInstallments: number;
         initialPaidInstallments: number;
         firstPendingDueDate: Date;
         periodicity: string;
@@ -32,10 +32,10 @@ export declare class DebtsService {
         status: import("@prisma/client").$Enums.DebtStatus;
         categoryId: string;
         notes: string | null;
+        totalInstallments: number;
         creditor: string;
         totalOriginalCents: number | null;
         installmentCents: number;
-        totalInstallments: number;
         initialPaidInstallments: number;
         firstPendingDueDate: Date;
         periodicity: string;
@@ -52,10 +52,10 @@ export declare class DebtsService {
         status: import("@prisma/client").$Enums.DebtStatus;
         categoryId: string;
         notes: string | null;
+        totalInstallments: number;
         creditor: string;
         totalOriginalCents: number | null;
         installmentCents: number;
-        totalInstallments: number;
         initialPaidInstallments: number;
         firstPendingDueDate: Date;
         periodicity: string;
@@ -68,7 +68,7 @@ export declare class DebtsService {
         createdAt: Date;
         updatedAt: Date;
         userId: string;
-        status: string;
+        status: import("@prisma/client").$Enums.InstallmentStatus;
         amountCents: number;
         dueDate: Date;
         paidAt: Date | null;
@@ -89,10 +89,10 @@ export declare class DebtsService {
         status: import("@prisma/client").$Enums.DebtStatus;
         categoryId: string;
         notes: string | null;
+        totalInstallments: number;
         creditor: string;
         totalOriginalCents: number | null;
         installmentCents: number;
-        totalInstallments: number;
         initialPaidInstallments: number;
         firstPendingDueDate: Date;
         periodicity: string;
@@ -109,10 +109,10 @@ export declare class DebtsService {
         status: import("@prisma/client").$Enums.DebtStatus;
         categoryId: string;
         notes: string | null;
+        totalInstallments: number;
         creditor: string;
         totalOriginalCents: number | null;
         installmentCents: number;
-        totalInstallments: number;
         initialPaidInstallments: number;
         firstPendingDueDate: Date;
         periodicity: string;

@@ -13,6 +13,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 import { Controller, Get, Query, Request, UseGuards } from "@nestjs/common";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard.js";
 import { ReportsService } from "./reports.service.js";
+import { TransactionQueryDto } from "../transactions/dto/transaction-query.dto.js";
 import { Throttle } from "@nestjs/throttler";
 let ReportsController = class ReportsController {
     svc;
@@ -31,7 +32,7 @@ __decorate([
     __param(0, Request()),
     __param(1, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, TransactionQueryDto]),
     __metadata("design:returntype", void 0)
 ], ReportsController.prototype, "summary", null);
 __decorate([
@@ -39,7 +40,7 @@ __decorate([
     __param(0, Request()),
     __param(1, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, TransactionQueryDto]),
     __metadata("design:returntype", void 0)
 ], ReportsController.prototype, "categories", null);
 __decorate([
@@ -47,7 +48,7 @@ __decorate([
     __param(0, Request()),
     __param(1, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, TransactionQueryDto]),
     __metadata("design:returntype", void 0)
 ], ReportsController.prototype, "evolution", null);
 __decorate([
@@ -55,7 +56,7 @@ __decorate([
     __param(0, Request()),
     __param(1, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, TransactionQueryDto]),
     __metadata("design:returntype", void 0)
 ], ReportsController.prototype, "accounts", null);
 __decorate([
@@ -63,7 +64,7 @@ __decorate([
     __param(0, Request()),
     __param(1, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, TransactionQueryDto]),
     __metadata("design:returntype", void 0)
 ], ReportsController.prototype, "creditCards", null);
 __decorate([

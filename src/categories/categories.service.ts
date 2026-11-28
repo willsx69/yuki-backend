@@ -22,14 +22,14 @@ export class CategoriesService {
     return c;
   }
 
-  async create(userId: string, dto: { label: string; type: "income" | "expense"; icon?: string; color?: string }) {
+  async create(userId: string, dto: { label: string; type: string; icon?: string; color?: string }) {
     return this.prisma.category.create({
       data: { id: dto.label.toLowerCase().replace(/\s+/g, "-") + "-" + Date.now(), label: dto.label, type: dto.type as any, icon: dto.icon, color: dto.color, isCustom: true, userId },
     });
   }
 
   async update(userId: string, id: string, dto: { label?: string; icon?: string; color?: string; isActive?: boolean }) {
-    const c = await this.prisma.category.findFirst({ where: { id } });
+    const c = await this.prisma.category.findFirst({ where: { id, OR: [{ userId: null }, { userId }] } });
     if (!c) throw new NotFoundException("Categoria não encontrada");
     if (c.userId === null) throw new ForbiddenException("Categoria global não pode ser alterada");
     if (c.userId !== userId) throw new ForbiddenException("Sem permissão");
@@ -37,7 +37,7 @@ export class CategoriesService {
   }
 
   async archive(userId: string, id: string) {
-    const c = await this.prisma.category.findFirst({ where: { id } });
+    const c = await this.prisma.category.findFirst({ where: { id, OR: [{ userId: null }, { userId }] } });
     if (!c) throw new NotFoundException("Categoria não encontrada");
     if (c.userId === null) throw new ForbiddenException("Categoria global não pode ser arquivada");
     if (c.userId !== userId) throw new ForbiddenException("Sem permissão");

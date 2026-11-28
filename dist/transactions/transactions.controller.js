@@ -13,6 +13,7 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 import { Body, Controller, Delete, Get, Param, Patch, Post, Put, Query, Req, UseGuards } from "@nestjs/common";
 import { TransactionsService } from "./transactions.service.js";
 import { CreateTransactionDto, UpdateTransactionDto } from "./dto/transaction.dto.js";
+import { TransactionQueryDto } from "./dto/transaction-query.dto.js";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard.js";
 import { Throttle } from "@nestjs/throttler";
 let TransactionsController = class TransactionsController {
@@ -37,7 +38,7 @@ __decorate([
     __param(0, Req()),
     __param(1, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, TransactionQueryDto]),
     __metadata("design:returntype", void 0)
 ], TransactionsController.prototype, "list", null);
 __decorate([
@@ -45,7 +46,7 @@ __decorate([
     __param(0, Req()),
     __param(1, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, TransactionQueryDto]),
     __metadata("design:returntype", void 0)
 ], TransactionsController.prototype, "summary", null);
 __decorate([
@@ -53,7 +54,7 @@ __decorate([
     __param(0, Req()),
     __param(1, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, TransactionQueryDto]),
     __metadata("design:returntype", void 0)
 ], TransactionsController.prototype, "statistics", null);
 __decorate([
@@ -61,7 +62,7 @@ __decorate([
     __param(0, Req()),
     __param(1, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, TransactionQueryDto]),
     __metadata("design:returntype", void 0)
 ], TransactionsController.prototype, "statisticsCategories", null);
 __decorate([
@@ -69,7 +70,7 @@ __decorate([
     __param(0, Req()),
     __param(1, Query()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, TransactionQueryDto]),
     __metadata("design:returntype", void 0)
 ], TransactionsController.prototype, "statisticsMonthly", null);
 __decorate([

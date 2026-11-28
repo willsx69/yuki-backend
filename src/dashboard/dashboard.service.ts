@@ -87,36 +87,48 @@ export class DashboardService {
     const start = q.startDate ? new Date(q.startDate) : new Date(new Date().getFullYear(), new Date().getMonth() - 5, 1);
     const end = q.endDate ? new Date(q.endDate) : new Date();
     const groupBy = q.groupBy || "month";
+
+    // Single query for the whole range (avoids N+1).
+    const txs = await this.prisma.transaction.findMany({
+      where: { userId, status: "posted", date: { gte: start, lte: end } },
+      select: { type: true, kind: true, amountCents: true, date: true },
+    });
+
+    const skipKind = (k: string) => k === "invoice_payment" || k === "bill_payment" || k === "adjustment";
+
     const results: any[] = [];
-    let cur = new Date(start);
-    // normalize to day start
-    // simpler: iterate by month if month, by day if day
     if (groupBy === "month") {
-      cur = new Date(start.getFullYear(), start.getMonth(), 1);
-      while (cur <= end) {
-        const from = new Date(cur.getFullYear(), cur.getMonth(), 1);
-        const to = new Date(cur.getFullYear(), cur.getMonth() + 1, 0);
-        const txs = await this.prisma.transaction.findMany({ where: { userId, status: "posted", date: { gte: from, lte: to } }, select: { type: true, kind: true, amountCents: true } });
-        let income = 0, expense = 0;
-        for (const t of txs) {
-          if (t.kind === "invoice_payment" || t.kind === "bill_payment" || t.kind === "adjustment") continue;
-          if (t.type === "income") income += t.amountCents; else expense += t.amountCents;
-        }
-        results.push({ period: `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}`, incomeCents: income, expenseCents: expense, netCents: income - expense });
+      const buckets = new Map<string, { income: number; expense: number }>();
+      for (const t of txs) {
+        if (skipKind(t.kind)) continue;
+        const key = `${t.date.getFullYear()}-${String(t.date.getMonth() + 1).padStart(2, "0")}`;
+        const b = buckets.get(key) || { income: 0, expense: 0 };
+        if (t.type === "income") b.income += t.amountCents; else b.expense += t.amountCents;
+        buckets.set(key, b);
+      }
+      let cur = new Date(start.getFullYear(), start.getMonth(), 1);
+      const lastMonth = new Date(end.getFullYear(), end.getMonth(), 1);
+      while (cur <= lastMonth) {
+        const key = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}`;
+        const b = buckets.get(key) || { income: 0, expense: 0 };
+        results.push({ period: key, incomeCents: b.income, expenseCents: b.expense, netCents: b.income - b.expense });
         cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1);
       }
     } else {
-      // day-by-day
-      cur = new Date(start.getFullYear(), start.getMonth(), start.getDate());
-      while (cur <= end) {
-        const from = new Date(cur);
-        const txs = await this.prisma.transaction.findMany({ where: { userId, status: "posted", date: from }, select: { type: true, kind: true, amountCents: true } });
-        let income = 0, expense = 0;
-        for (const t of txs) {
-          if (t.kind === "invoice_payment" || t.kind === "bill_payment" || t.kind === "adjustment") continue;
-          if (t.type === "income") income += t.amountCents; else expense += t.amountCents;
-        }
-        results.push({ period: cur.toISOString().slice(0, 10), incomeCents: income, expenseCents: expense, netCents: income - expense });
+      const buckets = new Map<string, { income: number; expense: number }>();
+      for (const t of txs) {
+        if (skipKind(t.kind)) continue;
+        const key = t.date.toISOString().slice(0, 10);
+        const b = buckets.get(key) || { income: 0, expense: 0 };
+        if (t.type === "income") b.income += t.amountCents; else b.expense += t.amountCents;
+        buckets.set(key, b);
+      }
+      let cur = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+      const endDay = new Date(end.getFullYear(), end.getMonth(), end.getDate());
+      while (cur <= endDay) {
+        const key = cur.toISOString().slice(0, 10);
+        const b = buckets.get(key) || { income: 0, expense: 0 };
+        results.push({ period: key, incomeCents: b.income, expenseCents: b.expense, netCents: b.income - b.expense });
         cur.setDate(cur.getDate() + 1);
       }
     }
@@ -164,7 +176,7 @@ export class DashboardService {
       const invs = await this.prisma.creditCardInvoice.findMany({ where: { creditCardId: c.id, status: { in: ["open", "closed"] } } });
       let used = 0;
       for (const inv of invs) {
-        const agg = await this.prisma.transaction.aggregate({ where: { invoiceId: inv.id }, _sum: { amountCents: true } });
+        const agg = await this.prisma.transaction.aggregate({ where: { invoiceId: inv.id, userId }, _sum: { amountCents: true } });
         used += agg._sum.amountCents ?? 0;
       }
       result.push({ id: c.id, name: c.name, brand: c.brand, lastFourDigits: c.lastFourDigits, creditLimitCents: c.creditLimitCents, usedCents: used, availableCents: c.creditLimitCents - used, closingDay: c.closingDay, dueDay: c.dueDay });

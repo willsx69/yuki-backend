@@ -1,4 +1,7 @@
 import { DebtsService } from "./debts.service.js";
+import { CreateDebtDto } from "./dto/create-debt.dto.js";
+import { UpdateDebtDto } from "./dto/update-debt.dto.js";
+import { PayInstallmentDto } from "./dto/pay-installment.dto.js";
 export declare class DebtsController {
     private svc;
     constructor(svc: DebtsService);
@@ -12,17 +15,17 @@ export declare class DebtsController {
         status: import("@prisma/client").$Enums.DebtStatus;
         categoryId: string;
         notes: string | null;
+        totalInstallments: number;
         creditor: string;
         totalOriginalCents: number | null;
         installmentCents: number;
-        totalInstallments: number;
         initialPaidInstallments: number;
         firstPendingDueDate: Date;
         periodicity: string;
         closedAt: Date | null;
         settledEarly: boolean;
     }[]>;
-    create(req: any, dto: any): Promise<{
+    create(req: any, dto: CreateDebtDto): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
@@ -32,10 +35,10 @@ export declare class DebtsController {
         status: import("@prisma/client").$Enums.DebtStatus;
         categoryId: string;
         notes: string | null;
+        totalInstallments: number;
         creditor: string;
         totalOriginalCents: number | null;
         installmentCents: number;
-        totalInstallments: number;
         initialPaidInstallments: number;
         firstPendingDueDate: Date;
         periodicity: string;
@@ -52,17 +55,17 @@ export declare class DebtsController {
         status: import("@prisma/client").$Enums.DebtStatus;
         categoryId: string;
         notes: string | null;
+        totalInstallments: number;
         creditor: string;
         totalOriginalCents: number | null;
         installmentCents: number;
-        totalInstallments: number;
         initialPaidInstallments: number;
         firstPendingDueDate: Date;
         periodicity: string;
         closedAt: Date | null;
         settledEarly: boolean;
     }>;
-    update(req: any, id: string, dto: any): Promise<{
+    update(req: any, id: string, dto: UpdateDebtDto): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
@@ -72,10 +75,10 @@ export declare class DebtsController {
         status: import("@prisma/client").$Enums.DebtStatus;
         categoryId: string;
         notes: string | null;
+        totalInstallments: number;
         creditor: string;
         totalOriginalCents: number | null;
         installmentCents: number;
-        totalInstallments: number;
         initialPaidInstallments: number;
         firstPendingDueDate: Date;
         periodicity: string;
@@ -92,10 +95,10 @@ export declare class DebtsController {
         status: import("@prisma/client").$Enums.DebtStatus;
         categoryId: string;
         notes: string | null;
+        totalInstallments: number;
         creditor: string;
         totalOriginalCents: number | null;
         installmentCents: number;
-        totalInstallments: number;
         initialPaidInstallments: number;
         firstPendingDueDate: Date;
         periodicity: string;
@@ -108,7 +111,7 @@ export declare class DebtsController {
         createdAt: Date;
         updatedAt: Date;
         userId: string;
-        status: string;
+        status: import("@prisma/client").$Enums.InstallmentStatus;
         amountCents: number;
         dueDate: Date;
         paidAt: Date | null;
@@ -119,7 +122,7 @@ export declare class DebtsController {
 export declare class InstallmentsController {
     private svc;
     constructor(svc: DebtsService);
-    pay(req: any, id: string, dto: any): Promise<{
+    pay(req: any, id: string, dto: PayInstallmentDto): Promise<{
         paid: boolean;
         transactionId: string;
     }>;

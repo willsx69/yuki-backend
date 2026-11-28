@@ -10,8 +10,8 @@ export declare class CreditCardsService {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         brand: string | null;
         lastFourDigits: string | null;
         creditLimitCents: number;
@@ -23,8 +23,8 @@ export declare class CreditCardsService {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         brand: string | null;
         lastFourDigits: string | null;
         creditLimitCents: number;
@@ -36,8 +36,8 @@ export declare class CreditCardsService {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         brand: string | null;
         lastFourDigits: string | null;
         creditLimitCents: number;
@@ -49,8 +49,8 @@ export declare class CreditCardsService {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         brand: string | null;
         lastFourDigits: string | null;
         creditLimitCents: number;
@@ -62,8 +62,8 @@ export declare class CreditCardsService {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         brand: string | null;
         lastFourDigits: string | null;
         creditLimitCents: number;
@@ -100,8 +100,8 @@ export declare class CreditCardsService {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        type: import("@prisma/client").$Enums.TransactionType;
         userId: string;
+        type: import("@prisma/client").$Enums.TransactionType;
         accountId: string | null;
         status: import("@prisma/client").$Enums.TransactionStatus;
         kind: import("@prisma/client").$Enums.TransactionKind;
@@ -114,14 +114,6 @@ export declare class CreditCardsService {
         invoiceId: string | null;
         notes: string | null;
     }[]>;
-    invoiceTotal(invoiceId: string): import("@prisma/client").Prisma.PrismaPromise<import("@prisma/client").Prisma.GetTransactionAggregateType<{
-        where: {
-            invoiceId: string;
-        };
-        _sum: {
-            amountCents: true;
-        };
-    }>>;
     payInvoice(userId: string, invoiceId: string, dto: PayInvoiceDto): Promise<{
         paid: boolean;
         amountCents: number;

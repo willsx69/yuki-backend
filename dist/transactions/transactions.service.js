@@ -131,6 +131,18 @@ let TransactionsService = class TransactionsService {
             if (!acc)
                 throw new ForbiddenException("Conta inválida");
         }
+        if (dto.categoryId) {
+            const cat = await this.prisma.category.findFirst({ where: { id: dto.categoryId, OR: [{ userId: null }, { userId }] } });
+            if (!cat)
+                throw new ForbiddenException("Categoria inválida");
+            if (cat.type !== dto.type && dto.type)
+                throw new BadRequestException("Categoria incompatível com o tipo");
+        }
+        if (dto.creditCardId) {
+            const card = await this.prisma.creditCard.findFirst({ where: { id: dto.creditCardId, userId } });
+            if (!card)
+                throw new ForbiddenException("Cartão inválido");
+        }
         return this.prisma.transaction.update({
             where: { id },
             data: {
@@ -164,7 +176,21 @@ let TransactionsService = class TransactionsService {
             throw new NotFoundException("Transação não encontrada");
         if (existing.status !== "pending")
             throw new BadRequestException("Apenas transações pendentes podem ser canceladas");
-        return this.prisma.transaction.update({ where: { id }, data: { status: "cancelled" } });
+        return this.prisma.$transaction(async (tx) => {
+            if (existing.kind === "bill_payment") {
+                await tx.bill.updateMany({
+                    where: { linkedTransactionId: id, userId, status: "paid" },
+                    data: { status: "pending", paidAt: null, linkedTransactionId: null },
+                });
+            }
+            if (existing.kind === "invoice_payment" && existing.invoiceId) {
+                await tx.creditCardInvoice.updateMany({
+                    where: { id: existing.invoiceId, userId, status: "paid" },
+                    data: { status: "open", paidAt: null },
+                });
+            }
+            return tx.transaction.update({ where: { id }, data: { status: "cancelled" } });
+        });
     }
     async reverse(userId, id) {
         const existing = await this.prisma.transaction.findFirst({ where: { id, userId } });
@@ -173,25 +199,39 @@ let TransactionsService = class TransactionsService {
         if (existing.status !== "posted")
             throw new BadRequestException("Apenas transações efetivadas podem ser estornadas");
         const reversedType = existing.type === "income" ? "expense" : "income";
-        const rev = await this.prisma.transaction.create({
-            data: {
-                userId,
-                type: reversedType,
-                kind: "adjustment",
-                status: "posted",
-                amountCents: existing.amountCents,
-                description: `Estorno: ${existing.description}`,
-                categoryId: existing.categoryId,
-                date: new Date(),
-                accountId: existing.accountId,
-                paymentMethodId: existing.paymentMethodId,
-                creditCardId: existing.creditCardId,
-                invoiceId: existing.invoiceId,
-                notes: `Reversal of ${existing.id}`,
-            },
+        return this.prisma.$transaction(async (tx) => {
+            const rev = await tx.transaction.create({
+                data: {
+                    userId,
+                    type: reversedType,
+                    kind: "adjustment",
+                    status: "posted",
+                    amountCents: existing.amountCents,
+                    description: `Estorno: ${existing.description}`,
+                    categoryId: existing.categoryId,
+                    date: new Date(),
+                    accountId: existing.accountId,
+                    paymentMethodId: existing.paymentMethodId,
+                    creditCardId: existing.creditCardId,
+                    invoiceId: existing.invoiceId,
+                    notes: `Reversal of ${existing.id}`,
+                },
+            });
+            await tx.transaction.update({ where: { id }, data: { status: "reversed" } });
+            if (existing.kind === "bill_payment") {
+                await tx.bill.updateMany({
+                    where: { linkedTransactionId: id, userId, status: "paid" },
+                    data: { status: "pending", paidAt: null, linkedTransactionId: null },
+                });
+            }
+            if (existing.kind === "invoice_payment" && existing.invoiceId) {
+                await tx.creditCardInvoice.updateMany({
+                    where: { id: existing.invoiceId, userId, status: "paid" },
+                    data: { status: "open", paidAt: null },
+                });
+            }
+            return rev;
         });
-        await this.prisma.transaction.update({ where: { id }, data: { status: "reversed" } });
-        return rev;
     }
     async summary(userId, q) {
         const where = { userId, status: "posted" };

@@ -13,6 +13,9 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 import { Body, Controller, Delete, Get, Param, Patch, Post, Request, UseGuards } from "@nestjs/common";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard.js";
 import { DebtsService } from "./debts.service.js";
+import { CreateDebtDto } from "./dto/create-debt.dto.js";
+import { UpdateDebtDto } from "./dto/update-debt.dto.js";
+import { PayInstallmentDto } from "./dto/pay-installment.dto.js";
 import { Throttle } from "@nestjs/throttler";
 let DebtsController = class DebtsController {
     svc;
@@ -39,7 +42,7 @@ __decorate([
     __param(0, Request()),
     __param(1, Body()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, Object]),
+    __metadata("design:paramtypes", [Object, CreateDebtDto]),
     __metadata("design:returntype", void 0)
 ], DebtsController.prototype, "create", null);
 __decorate([
@@ -57,7 +60,7 @@ __decorate([
     __param(1, Param("id")),
     __param(2, Body()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, String, Object]),
+    __metadata("design:paramtypes", [Object, String, UpdateDebtDto]),
     __metadata("design:returntype", void 0)
 ], DebtsController.prototype, "update", null);
 __decorate([
@@ -98,7 +101,7 @@ __decorate([
     __param(1, Param("id")),
     __param(2, Body()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [Object, String, Object]),
+    __metadata("design:paramtypes", [Object, String, PayInstallmentDto]),
     __metadata("design:returntype", void 0)
 ], InstallmentsController.prototype, "pay", null);
 InstallmentsController = __decorate([

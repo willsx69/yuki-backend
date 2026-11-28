@@ -1,4 +1,6 @@
 import { RecurrencesService } from "./recurrences.service.js";
+import { CreateRecurrenceDto } from "./dto/create-recurrence.dto.js";
+import { UpdateRecurrenceDto } from "./dto/update-recurrence.dto.js";
 export declare class RecurrencesController {
     private svc;
     constructor(svc: RecurrencesService);
@@ -7,31 +9,31 @@ export declare class RecurrencesController {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         accountId: string | null;
         amountCents: number;
         categoryId: string | null;
         notes: string | null;
-        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         startDate: Date;
         endDate: Date | null;
+        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         nextOccurrence: Date;
     }[]>;
-    create(req: any, dto: any): Promise<{
+    create(req: any, dto: CreateRecurrenceDto): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         accountId: string | null;
         amountCents: number;
         categoryId: string | null;
         notes: string | null;
-        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         startDate: Date;
         endDate: Date | null;
+        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         nextOccurrence: Date;
     }>;
     get(req: any, id: string): Promise<{
@@ -39,31 +41,31 @@ export declare class RecurrencesController {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         accountId: string | null;
         amountCents: number;
         categoryId: string | null;
         notes: string | null;
-        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         startDate: Date;
         endDate: Date | null;
+        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         nextOccurrence: Date;
     }>;
-    update(req: any, id: string, dto: any): Promise<{
+    update(req: any, id: string, dto: UpdateRecurrenceDto): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         accountId: string | null;
         amountCents: number;
         categoryId: string | null;
         notes: string | null;
-        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         startDate: Date;
         endDate: Date | null;
+        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         nextOccurrence: Date;
     }>;
     remove(req: any, id: string): Promise<{
@@ -71,15 +73,15 @@ export declare class RecurrencesController {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         accountId: string | null;
         amountCents: number;
         categoryId: string | null;
         notes: string | null;
-        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         startDate: Date;
         endDate: Date | null;
+        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         nextOccurrence: Date;
     }>;
     pause(req: any, id: string): Promise<{
@@ -87,15 +89,15 @@ export declare class RecurrencesController {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         accountId: string | null;
         amountCents: number;
         categoryId: string | null;
         notes: string | null;
-        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         startDate: Date;
         endDate: Date | null;
+        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         nextOccurrence: Date;
     }>;
     resume(req: any, id: string): Promise<{
@@ -103,23 +105,23 @@ export declare class RecurrencesController {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         accountId: string | null;
         amountCents: number;
         categoryId: string | null;
         notes: string | null;
-        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         startDate: Date;
         endDate: Date | null;
+        frequency: import("@prisma/client").$Enums.RecurrenceFrequency;
         nextOccurrence: Date;
     }>;
     generate(req: any, id: string): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        type: import("@prisma/client").$Enums.BillType;
         userId: string;
+        type: import("@prisma/client").$Enums.BillType;
         accountId: string;
         status: import("@prisma/client").$Enums.BillStatus;
         amountCents: number;
@@ -128,10 +130,10 @@ export declare class RecurrencesController {
         notes: string | null;
         dueDate: Date;
         paidAt: Date | null;
-        totalInstallments: number;
-        debtId: string | null;
-        installmentNumber: number;
-        billGroupId: string | null;
         linkedTransactionId: string | null;
+        installmentNumber: number;
+        totalInstallments: number;
+        billGroupId: string | null;
+        debtId: string | null;
     }>;
 }

@@ -17,12 +17,17 @@ let UsersService = class UsersService {
     async getMe(userId) {
         const user = await this.prisma.user.findUnique({
             where: { id: userId },
-            include: { profile: true },
+            select: {
+                id: true,
+                email: true,
+                createdAt: true,
+                updatedAt: true,
+                profile: true,
+            },
         });
         if (!user)
             throw new NotFoundException("Usuário não encontrado");
-        const { passwordHash: _passwordHash, ...rest } = user;
-        return rest;
+        return user;
     }
     async getProfile(userId) {
         const profile = await this.prisma.profile.findUnique({ where: { id: userId } });

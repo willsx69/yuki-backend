@@ -1,4 +1,6 @@
 import { CategoriesService } from "./categories.service.js";
+import { CreateCategoryDto } from "./dto/create-category.dto.js";
+import { UpdateCategoryDto } from "./dto/update-category.dto.js";
 export declare class CategoriesController {
     private svc;
     constructor(svc: CategoriesService);
@@ -6,60 +8,60 @@ export declare class CategoriesController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        userId: string | null;
         label: string;
         type: import("@prisma/client").$Enums.TransactionType;
         icon: string | null;
         color: string | null;
         isActive: boolean;
         isCustom: boolean;
-        userId: string | null;
     }[]>;
-    create(req: any, dto: any): Promise<{
+    create(req: any, dto: CreateCategoryDto): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        userId: string | null;
         label: string;
         type: import("@prisma/client").$Enums.TransactionType;
         icon: string | null;
         color: string | null;
         isActive: boolean;
         isCustom: boolean;
-        userId: string | null;
     }>;
     get(req: any, id: string): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        userId: string | null;
         label: string;
         type: import("@prisma/client").$Enums.TransactionType;
         icon: string | null;
         color: string | null;
         isActive: boolean;
         isCustom: boolean;
-        userId: string | null;
     }>;
-    update(req: any, id: string, dto: any): Promise<{
+    update(req: any, id: string, dto: UpdateCategoryDto): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        userId: string | null;
         label: string;
         type: import("@prisma/client").$Enums.TransactionType;
         icon: string | null;
         color: string | null;
         isActive: boolean;
         isCustom: boolean;
-        userId: string | null;
     }>;
     archive(req: any, id: string): Promise<{
         id: string;
         createdAt: Date;
         updatedAt: Date;
+        userId: string | null;
         label: string;
         type: import("@prisma/client").$Enums.TransactionType;
         icon: string | null;
         color: string | null;
         isActive: boolean;
         isCustom: boolean;
-        userId: string | null;
     }>;
 }

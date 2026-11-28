@@ -38,7 +38,6 @@ export class AccountsService {
       data: {
         ...(dto.name !== undefined && { name: dto.name }),
         ...(dto.type !== undefined && { type: dto.type as any }),
-        ...(dto.initialBalanceCents !== undefined && { initialBalanceCents: dto.initialBalanceCents }),
         ...(dto.institution !== undefined && { institution: dto.institution }),
         ...(dto.color !== undefined && { color: dto.color }),
         ...(dto.isActive !== undefined && { isActive: dto.isActive }),
@@ -50,8 +49,8 @@ export class AccountsService {
     const acc = await this.prisma.account.findFirst({ where: { id, userId } });
     if (!acc) throw new NotFoundException("Conta não encontrada");
     // Block archive if pending obligations
-    const pendingBills = await this.prisma.bill.count({ where: { accountId: id, status: "pending" } });
-    const pendingDebts = await this.prisma.debt.count({ where: { accountId: id, status: "active" } });
+    const pendingBills = await this.prisma.bill.count({ where: { accountId: id, userId, status: "pending" } });
+    const pendingDebts = await this.prisma.debt.count({ where: { accountId: id, userId, status: "active" } });
     if (pendingBills > 0 || pendingDebts > 0) {
       throw new ForbiddenException("Conta possui obrigações pendentes");
     }

@@ -10,8 +10,8 @@ export declare class CreditCardsController {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         brand: string | null;
         lastFourDigits: string | null;
         creditLimitCents: number;
@@ -23,8 +23,8 @@ export declare class CreditCardsController {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         brand: string | null;
         lastFourDigits: string | null;
         creditLimitCents: number;
@@ -36,8 +36,8 @@ export declare class CreditCardsController {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         brand: string | null;
         lastFourDigits: string | null;
         creditLimitCents: number;
@@ -49,8 +49,8 @@ export declare class CreditCardsController {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         brand: string | null;
         lastFourDigits: string | null;
         creditLimitCents: number;
@@ -62,8 +62,8 @@ export declare class CreditCardsController {
         createdAt: Date;
         updatedAt: Date;
         name: string;
-        isActive: boolean;
         userId: string;
+        isActive: boolean;
         brand: string | null;
         lastFourDigits: string | null;
         creditLimitCents: number;
@@ -104,8 +104,8 @@ export declare class CreditCardInvoicesController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        type: import("@prisma/client").$Enums.TransactionType;
         userId: string;
+        type: import("@prisma/client").$Enums.TransactionType;
         accountId: string | null;
         status: import("@prisma/client").$Enums.TransactionStatus;
         kind: import("@prisma/client").$Enums.TransactionKind;

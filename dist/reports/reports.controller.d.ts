@@ -1,8 +1,9 @@
 import { ReportsService } from "./reports.service.js";
+import { TransactionQueryDto } from "../transactions/dto/transaction-query.dto.js";
 export declare class ReportsController {
     private svc;
     constructor(svc: ReportsService);
-    summary(req: any, q: any): Promise<{
+    summary(req: any, q: TransactionQueryDto): Promise<{
         incomeCents: number;
         expenseCents: number;
         netCents: number;
@@ -18,13 +19,13 @@ export declare class ReportsController {
             net: number;
         };
     }>;
-    categories(req: any, q: any): Promise<{
+    categories(req: any, q: TransactionQueryDto): Promise<{
         totalIncomeCents: number;
         totalExpenseCents: number;
         items: any[];
     }>;
-    evolution(req: any, q: any): Promise<any[]>;
-    accounts(req: any, q: any): Promise<{
+    evolution(req: any, q: TransactionQueryDto): Promise<any[]>;
+    accounts(req: any, q: TransactionQueryDto): Promise<{
         accountId: string;
         name: string;
         institution: string | null;
@@ -35,7 +36,7 @@ export declare class ReportsController {
         incomeCents: number;
         expenseCents: number;
     }[]>;
-    creditCards(req: any, q: any): Promise<{
+    creditCards(req: any, q: TransactionQueryDto): Promise<{
         creditCardId: string;
         name: string;
         brand: string | null;

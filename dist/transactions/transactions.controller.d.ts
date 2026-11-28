@@ -1,15 +1,16 @@
 import { TransactionsService } from "./transactions.service.js";
 import { CreateTransactionDto, UpdateTransactionDto } from "./dto/transaction.dto.js";
+import { TransactionQueryDto } from "./dto/transaction-query.dto.js";
 export declare class TransactionsController {
     private svc;
     constructor(svc: TransactionsService);
-    list(req: any, q: any): Promise<{
+    list(req: any, q: TransactionQueryDto): Promise<{
         items: {
             id: string;
             createdAt: Date;
             updatedAt: Date;
-            type: import("@prisma/client").$Enums.TransactionType;
             userId: string;
+            type: import("@prisma/client").$Enums.TransactionType;
             accountId: string | null;
             status: import("@prisma/client").$Enums.TransactionStatus;
             kind: import("@prisma/client").$Enums.TransactionKind;
@@ -27,24 +28,24 @@ export declare class TransactionsController {
         limit: number;
         totalPages: number;
     }>;
-    summary(req: any, q: any): Promise<{
+    summary(req: any, q: TransactionQueryDto): Promise<{
         incomeCents: number;
         expenseCents: number;
         invoicePaymentsCents: number;
         netCents: number;
     }>;
-    statistics(req: any, q: any): Promise<{
+    statistics(req: any, q: TransactionQueryDto): Promise<{
         incomeCents: number;
         expenseCents: number;
         netCents: number;
         incomeCount: number;
         expenseCount: number;
     }>;
-    statisticsCategories(req: any, q: any): Promise<{
+    statisticsCategories(req: any, q: TransactionQueryDto): Promise<{
         totalCents: number;
         items: any[];
     }>;
-    statisticsMonthly(req: any, q: any): Promise<{
+    statisticsMonthly(req: any, q: TransactionQueryDto): Promise<{
         year: number;
         month: number;
         incomeCents: number;
@@ -55,8 +56,8 @@ export declare class TransactionsController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        type: import("@prisma/client").$Enums.TransactionType;
         userId: string;
+        type: import("@prisma/client").$Enums.TransactionType;
         accountId: string | null;
         status: import("@prisma/client").$Enums.TransactionStatus;
         kind: import("@prisma/client").$Enums.TransactionKind;
@@ -73,8 +74,8 @@ export declare class TransactionsController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        type: import("@prisma/client").$Enums.TransactionType;
         userId: string;
+        type: import("@prisma/client").$Enums.TransactionType;
         accountId: string | null;
         status: import("@prisma/client").$Enums.TransactionStatus;
         kind: import("@prisma/client").$Enums.TransactionKind;
@@ -91,8 +92,8 @@ export declare class TransactionsController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        type: import("@prisma/client").$Enums.TransactionType;
         userId: string;
+        type: import("@prisma/client").$Enums.TransactionType;
         accountId: string | null;
         status: import("@prisma/client").$Enums.TransactionStatus;
         kind: import("@prisma/client").$Enums.TransactionKind;
@@ -109,8 +110,8 @@ export declare class TransactionsController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        type: import("@prisma/client").$Enums.TransactionType;
         userId: string;
+        type: import("@prisma/client").$Enums.TransactionType;
         accountId: string | null;
         status: import("@prisma/client").$Enums.TransactionStatus;
         kind: import("@prisma/client").$Enums.TransactionKind;
@@ -127,8 +128,8 @@ export declare class TransactionsController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        type: import("@prisma/client").$Enums.TransactionType;
         userId: string;
+        type: import("@prisma/client").$Enums.TransactionType;
         accountId: string | null;
         status: import("@prisma/client").$Enums.TransactionStatus;
         kind: import("@prisma/client").$Enums.TransactionKind;
@@ -145,8 +146,8 @@ export declare class TransactionsController {
         id: string;
         createdAt: Date;
         updatedAt: Date;
-        type: import("@prisma/client").$Enums.TransactionType;
         userId: string;
+        type: import("@prisma/client").$Enums.TransactionType;
         accountId: string | null;
         status: import("@prisma/client").$Enums.TransactionStatus;
         kind: import("@prisma/client").$Enums.TransactionKind;

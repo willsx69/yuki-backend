@@ -16,6 +16,7 @@ ReportsModule = __decorate([
         imports: [AuthModule, AccountsModule],
         controllers: [ReportsController],
         providers: [ReportsService],
+        exports: [ReportsService],
     })
 ], ReportsModule);
 export { ReportsModule };

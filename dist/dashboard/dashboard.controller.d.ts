@@ -1,4 +1,5 @@
 import { DashboardService } from "./dashboard.service.js";
+import { DashboardQueryDto } from "./dto/dashboard-query.dto.js";
 export declare class DashboardController {
     private svc;
     constructor(svc: DashboardService);
@@ -41,8 +42,8 @@ export declare class DashboardController {
             id: string;
             createdAt: Date;
             updatedAt: Date;
-            type: import("@prisma/client").$Enums.BillType;
             userId: string;
+            type: import("@prisma/client").$Enums.BillType;
             accountId: string;
             status: import("@prisma/client").$Enums.BillStatus;
             amountCents: number;
@@ -51,11 +52,11 @@ export declare class DashboardController {
             notes: string | null;
             dueDate: Date;
             paidAt: Date | null;
-            totalInstallments: number;
-            debtId: string | null;
-            installmentNumber: number;
-            billGroupId: string | null;
             linkedTransactionId: string | null;
+            installmentNumber: number;
+            totalInstallments: number;
+            billGroupId: string | null;
+            debtId: string | null;
         }[];
         creditCards: {
             id: string;
@@ -77,7 +78,7 @@ export declare class DashboardController {
                 createdAt: Date;
                 updatedAt: Date;
                 userId: string;
-                status: string;
+                status: import("@prisma/client").$Enums.InstallmentStatus;
                 amountCents: number;
                 dueDate: Date;
                 paidAt: Date | null;
@@ -91,8 +92,8 @@ export declare class DashboardController {
         };
         futureCommitmentsCents: number;
     }>;
-    evolution(req: any, q: any): Promise<any[]>;
-    categories(req: any, q: any): Promise<any[]>;
+    evolution(req: any, q: DashboardQueryDto): Promise<any[]>;
+    categories(req: any, q: DashboardQueryDto): Promise<any[]>;
     recent(req: any, limit?: string): Promise<{
         id: string;
         type: import("@prisma/client").$Enums.TransactionType;
@@ -109,8 +110,8 @@ export declare class DashboardController {
             id: string;
             createdAt: Date;
             updatedAt: Date;
-            type: import("@prisma/client").$Enums.BillType;
             userId: string;
+            type: import("@prisma/client").$Enums.BillType;
             accountId: string;
             status: import("@prisma/client").$Enums.BillStatus;
             amountCents: number;
@@ -119,18 +120,18 @@ export declare class DashboardController {
             notes: string | null;
             dueDate: Date;
             paidAt: Date | null;
-            totalInstallments: number;
-            debtId: string | null;
-            installmentNumber: number;
-            billGroupId: string | null;
             linkedTransactionId: string | null;
+            installmentNumber: number;
+            totalInstallments: number;
+            billGroupId: string | null;
+            debtId: string | null;
         }[];
         upcoming: {
             id: string;
             createdAt: Date;
             updatedAt: Date;
-            type: import("@prisma/client").$Enums.BillType;
             userId: string;
+            type: import("@prisma/client").$Enums.BillType;
             accountId: string;
             status: import("@prisma/client").$Enums.BillStatus;
             amountCents: number;
@@ -139,18 +140,18 @@ export declare class DashboardController {
             notes: string | null;
             dueDate: Date;
             paidAt: Date | null;
-            totalInstallments: number;
-            debtId: string | null;
-            installmentNumber: number;
-            billGroupId: string | null;
             linkedTransactionId: string | null;
+            installmentNumber: number;
+            totalInstallments: number;
+            billGroupId: string | null;
+            debtId: string | null;
         }[];
         payable: {
             id: string;
             createdAt: Date;
             updatedAt: Date;
-            type: import("@prisma/client").$Enums.BillType;
             userId: string;
+            type: import("@prisma/client").$Enums.BillType;
             accountId: string;
             status: import("@prisma/client").$Enums.BillStatus;
             amountCents: number;
@@ -159,18 +160,18 @@ export declare class DashboardController {
             notes: string | null;
             dueDate: Date;
             paidAt: Date | null;
-            totalInstallments: number;
-            debtId: string | null;
-            installmentNumber: number;
-            billGroupId: string | null;
             linkedTransactionId: string | null;
+            installmentNumber: number;
+            totalInstallments: number;
+            billGroupId: string | null;
+            debtId: string | null;
         }[];
         receivable: {
             id: string;
             createdAt: Date;
             updatedAt: Date;
-            type: import("@prisma/client").$Enums.BillType;
             userId: string;
+            type: import("@prisma/client").$Enums.BillType;
             accountId: string;
             status: import("@prisma/client").$Enums.BillStatus;
             amountCents: number;
@@ -179,11 +180,11 @@ export declare class DashboardController {
             notes: string | null;
             dueDate: Date;
             paidAt: Date | null;
-            totalInstallments: number;
-            debtId: string | null;
-            installmentNumber: number;
-            billGroupId: string | null;
             linkedTransactionId: string | null;
+            installmentNumber: number;
+            totalInstallments: number;
+            billGroupId: string | null;
+            debtId: string | null;
         }[];
     }>;
     creditCards(req: any): Promise<{

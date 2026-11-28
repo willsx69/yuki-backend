@@ -7,12 +7,11 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
-import { IsBoolean, IsEnum, IsInt, IsOptional, IsString, MaxLength, Min } from "class-validator";
+import { IsBoolean, IsEnum, IsOptional, IsString, MaxLength } from "class-validator";
 import { AccountType } from "@prisma/client";
 export class UpdateAccountDto {
     name;
     type;
-    initialBalanceCents;
     institution;
     color;
     isActive;
@@ -28,12 +27,6 @@ __decorate([
     IsEnum(AccountType),
     __metadata("design:type", String)
 ], UpdateAccountDto.prototype, "type", void 0);
-__decorate([
-    IsOptional(),
-    IsInt(),
-    Min(0),
-    __metadata("design:type", Number)
-], UpdateAccountDto.prototype, "initialBalanceCents", void 0);
 __decorate([
     IsOptional(),
     IsString(),

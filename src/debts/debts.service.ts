@@ -24,6 +24,11 @@ export class DebtsService {
   }
 
   async create(userId: string, dto: any) {
+    const account = await this.prisma.account.findFirst({ where: { id: dto.accountId, userId } });
+    if (!account) throw new ForbiddenException("Conta inválida");
+    const category = await this.prisma.category.findFirst({ where: { id: dto.categoryId, OR: [{ userId: null }, { userId }] } });
+    if (!category) throw new ForbiddenException("Categoria inválida");
+
     const total = dto.totalOriginalCents ?? dto.installmentCents * dto.totalInstallments;
     const debt = await this.prisma.debt.create({
       data: {
@@ -52,7 +57,7 @@ export class DebtsService {
         number: i,
         amountCents: dto.installmentCents,
         dueDate: due,
-        status: i <= startPaid ? "paid" : "pending",
+        status: (i <= startPaid ? "paid" : "pending") as any,
       });
     }
     await this.prisma.installment.createMany({ data: installments });
@@ -74,7 +79,7 @@ export class DebtsService {
     if (!account) throw new ForbiddenException("Conta inválida");
 
     return this.prisma.$transaction(async (tx) => {
-      const updated = await tx.installment.updateMany({ where: { id: installmentId, status: "pending" }, data: { status: "paid", paidAt: new Date() } });
+      const updated = await tx.installment.updateMany({ where: { id: installmentId, status: "pending" }, data: { status: "paid" as any, paidAt: new Date() } });
       if (updated.count === 0) throw new BadRequestException("Parcela já paga");
 
       const txRec = await tx.transaction.create({
@@ -105,7 +110,7 @@ export class DebtsService {
   async update(userId: string, id: string, dto: any) {
     const d = await this.prisma.debt.findFirst({ where: { id, userId } });
     if (!d) throw new NotFoundException("Dívida não encontrada");
-    return this.prisma.debt.update({ where: { id }, data: { ...(dto.name && { name: dto.name }), ...(dto.notes !== undefined && { notes: dto.notes }), ...(dto.status && { status: dto.status }) } });
+    return this.prisma.debt.update({ where: { id }, data: { ...(dto.name && { name: dto.name }), ...(dto.notes !== undefined && { notes: dto.notes }) } });
   }
 
   async remove(userId: string, id: string) {

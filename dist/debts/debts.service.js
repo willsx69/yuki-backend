@@ -32,6 +32,12 @@ let DebtsService = class DebtsService {
         return d;
     }
     async create(userId, dto) {
+        const account = await this.prisma.account.findFirst({ where: { id: dto.accountId, userId } });
+        if (!account)
+            throw new ForbiddenException("Conta inválida");
+        const category = await this.prisma.category.findFirst({ where: { id: dto.categoryId, OR: [{ userId: null }, { userId }] } });
+        if (!category)
+            throw new ForbiddenException("Categoria inválida");
         const total = dto.totalOriginalCents ?? dto.installmentCents * dto.totalInstallments;
         const debt = await this.prisma.debt.create({
             data: {
@@ -59,7 +65,7 @@ let DebtsService = class DebtsService {
                 number: i,
                 amountCents: dto.installmentCents,
                 dueDate: due,
-                status: i <= startPaid ? "paid" : "pending",
+                status: (i <= startPaid ? "paid" : "pending"),
             });
         }
         await this.prisma.installment.createMany({ data: installments });
@@ -110,7 +116,7 @@ let DebtsService = class DebtsService {
         const d = await this.prisma.debt.findFirst({ where: { id, userId } });
         if (!d)
             throw new NotFoundException("Dívida não encontrada");
-        return this.prisma.debt.update({ where: { id }, data: { ...(dto.name && { name: dto.name }), ...(dto.notes !== undefined && { notes: dto.notes }), ...(dto.status && { status: dto.status }) } });
+        return this.prisma.debt.update({ where: { id }, data: { ...(dto.name && { name: dto.name }), ...(dto.notes !== undefined && { notes: dto.notes }) } });
     }
     async remove(userId, id) {
         const d = await this.prisma.debt.findFirst({ where: { id, userId } });

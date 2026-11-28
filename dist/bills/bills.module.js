@@ -4,15 +4,17 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
     else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
     return c > 3 && r && Object.defineProperty(target, key, r), r;
 };
-import { Module } from '@nestjs/common';
-import { BillsController } from './bills.controller.js';
-import { BillsService } from './bills.service.js';
+import { Module } from "@nestjs/common";
+import { AuthModule } from "../auth/auth.module.js";
+import { BillsController } from "./bills.controller.js";
+import { BillsService } from "./bills.service.js";
 let BillsModule = class BillsModule {
 };
 BillsModule = __decorate([
     Module({
+        imports: [AuthModule],
         controllers: [BillsController],
-        providers: [BillsService]
+        providers: [BillsService],
     })
 ], BillsModule);
 export { BillsModule };
